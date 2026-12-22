@@ -194,6 +194,15 @@
         .nav-item { display: flex; align-items: center; gap: 10px; padding: 8px 16px; margin: 1px 12px; border-radius: 10px; cursor: pointer; font-size: 0.78rem; transition: all 0.2s; color: var(--body-fg); }
         .nav-item:hover, .nav-item.active { background: var(--selected-bg); color: var(--link-selected-fg); font-weight: 600; border-left: 3px solid var(--primary); }
         .check-icon { font-size: 1rem; min-width: 22px; }
+
+        /* ========== COLLAPSIBLE SLIDES TAB ========== */
+        .nav-group-toggle { font-weight: 700; }
+        .nav-group-toggle .group-count { margin-left: auto; background: var(--selected-bg); color: var(--link-selected-fg); font-size: 0.6rem; font-weight: 700; padding: 2px 9px; border-radius: 20px; }
+        .nav-group-toggle .chevron { font-size: 0.65rem; color: var(--body-quiet-color); transition: transform 0.2s; }
+        .nav-group-toggle.open .chevron { transform: rotate(90deg); }
+        .nav-sublist { display: none; flex-direction: column; }
+        .nav-sublist.open { display: flex; }
+        .nav-subitem { padding-left: 40px; font-size: 0.74rem; }
         .main-content { flex: 1; overflow-y: auto; padding: 28px 36px; background: var(--body-bg); transition: background 0.3s; }
         .slides-card { max-width: 1200px; margin: 0 auto; background: var(--darkened-bg); border-radius: 28px; border: 1px solid var(--border-color); overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: background 0.3s, border-color 0.3s; }
         .card-header { padding: 24px 28px 16px 28px; border-bottom: 1px solid var(--hairline-color); }
@@ -377,7 +386,28 @@
     </button>
 
     <div class="nav-list">
+        <!-- SLIDES TAB (collapsible — sublist hidden until the tab is clicked) -->
+        <div class="nav-item nav-group-toggle" id="slidesGroupToggle">
+            <span class="check-icon">📊</span> Slides
+            <span class="group-count">12</span>
+            <span class="chevron">▸</span>
+        </div>
+        <div class="nav-sublist" id="slidesSublist">
+            <div class="nav-item nav-subitem" data-slide="g1"><span class="check-icon">📊</span> Slide 1 switching overview</div>
+            <div class="nav-item nav-subitem" data-slide="g2"><span class="check-icon">📊</span> Slide 2 switching</div>
+            <div class="nav-item nav-subitem" data-slide="g3"><span class="check-icon">📊</span> Slide 3 switching</div>
+            <div class="nav-item nav-subitem" data-slide="g4"><span class="check-icon">📊</span> Slide 4 firewall</div>
+            <div class="nav-item nav-subitem" data-slide="g5"><span class="check-icon">📊</span> Slide 5 wireless voip</div>
+            <div class="nav-item nav-subitem" data-slide="g6"><span class="check-icon">📊</span> Slide 6 disaster recovery DR </div>
+            <div class="nav-item nav-subitem" data-slide="g7"><span class="check-icon">📊</span> Slide 7 attacks</div>
+            <div class="nav-item nav-subitem" data-slide="g8"><span class="check-icon">📊</span> Slide 8 cloud computing</div>
+            <div class="nav-item nav-subitem" data-slide="g9"><span class="check-icon">📊</span> Slide 9 pc under attack</div>
+            <div class="nav-item nav-subitem" data-slide="g10"><span class="check-icon">📊</span> Slide 10 DR p2</div>
+            <div class="nav-item nav-subitem" data-slide="g11"><span class="check-icon">📊</span> Slide 11 fiber optics</div>
+            <div class="nav-item nav-subitem" data-slide="g12"><span class="check-icon">📊</span> Slide 12 System-Host Based Attacks CTF</div>
+        </div>
         <div class="section-title">📺 2026 SUMMER LECTURES & SLIDES</div>
+        <div class="nav-item" data-slide="v_dec21"><span class="check-icon">📅</span> 21 dec 2026</div>
         <div class="nav-item active" data-slide="v_nov23"><span class="check-icon">📅</span> 23 nov 2026</div>
         <div class="nav-item" data-slide="v_nov18"><span class="check-icon">📅</span> 18 nov 2026</div>
         <div class="nav-item" data-slide="v_nov16"><span class="check-icon">📅</span> 16 nov 2026</div>
@@ -502,9 +532,10 @@ themeToggle.addEventListener('click', () => {
 const EDIT_BASE = 'https://docs.google.com/presentation/d/ID/edit?usp=sharing&ouid=104090745064154362309&rtpof=true&sd=true';
 const COMMENTS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNKVvnHqCkvDMPoaoC_qjagMrumCtUd8V7NTvltqXLdbSp8C2q_v2_Sg7xnxNQN1-WTg/exec';
 
-const slideOrder = ['v_nov23','v_nov18','v_nov16','v_nov11','v_oct19','v_oct14','v_oct12','v_oct5','v_aug1','v_aug2','v_aug3','v1','v2','v3','v3b','v4','v5','s1','s2','s3','s4','s5','s6'];
+const slideOrder = ['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10','g11','g12','v_dec21','v_nov23','v_nov18','v_nov16','v_nov11','v_oct19','v_oct14','v_oct12','v_oct5','v_aug1','v_aug2','v_aug3','v1','v2','v3','v3b','v4','v5','s1','s2','s3','s4','s5','s6'];
 
 const items = {
+	v_dec21: { title: '21 dec 2026', sub: 'Session · Summer Training 2026', badge: 'VIDEO 1 / 10', badgeClass: 'badge-video', videoId: '5OXtFW60ZkI', slideEmbed: 'https://docs.google.com/presentation/d/1F0hYvZdFeURIudtYNpe804FmcQvKnnst/embed?start=false&loop=false&delayms=3000', slideEditId: '1xCD4isXueyV03KnRRpwLQo-8Vl5nvEYp', desc: 'Recorded session for 21 dec 2026 summer training.', topics: '📅 Topics: Summer training session covering cybersecurity fundamentals and hands-on exercises.', type: 'side-by-side' },
 	v_nov23: { title: '23 nov 2026', sub: 'Session · Summer Training 2026 (4 Slides)', badge: '📊 4 SLIDES', badgeClass: 'badge-multislides', videoId: 'lOl-yZAc0LI', slideEmbed1: 'https://docs.google.com/presentation/d/1ejOkFfgMO1bIWLVXA_3FNxybPfNkdmtL/embed?start=false&loop=false&delayms=3000', slideEditId1: '1ejOkFfgMO1bIWLVXA_3FNxybPfNkdmtL', slideEmbed2: 'https://docs.google.com/presentation/d/1YDhjTeO3phb8Xssihf1sa8T0v2kqDe56/embed?start=false&loop=false&delayms=3000', slideEditId2: '1YDhjTeO3phb8Xssihf1sa8T0v2kqDe56', slideEmbed3: 'https://docs.google.com/presentation/d/1EvYbNhpPI86vbCQ4OtLbepPODx51vZnv/embed?start=false&loop=false&delayms=3000', slideEditId3: '1EvYbNhpPI86vbCQ4OtLbepPODx51vZnv', slideEmbed4: 'https://docs.google.com/presentation/d/1RjCJp6eGzAqA-lXcGYhLn2j-GtWx6vSB/embed?start=false&loop=false&delayms=3000', slideEditId4: '1RjCJp6eGzAqA-lXcGYhLn2j-GtWx6vSB', desc: 'Recorded session for 23 nov 2026 summer training — with 4 reading slide decks cascaded below the video.', topics: '📅 Topics: Summer training session covering cybersecurity fundamentals, network visibility, switch configuration, and hands-on exercises.', type: 'multi-slides-cascade' },
     v_nov18: { title: '18 nov 2026', sub: 'Session · Summer Training 2026', badge: 'VIDEO 1 / 10', badgeClass: 'badge-video', videoId: '4vRuDsfJOa8', slideEmbed: 'https://docs.google.com/presentation/d/1tMKkcOxb_LHifWY4ZuoiyJYOk1xICpVS/embed?start=false&loop=false&delayms=3000', slideEditId: '1xCD4isXueyV03KnRRpwLQo-8Vl5nvEYp', desc: 'Recorded session for 18 nov 2026 summer training.', topics: '📅 Topics: Summer training session covering cybersecurity fundamentals and hands-on exercises.', type: 'side-by-side' },
     v_nov16: { title: '16 nov 2026', sub: 'Session · Summer Training 2026', badge: 'VIDEO 1 / 10', badgeClass: 'badge-video', videoId: 'nrDU7lT8oDA', slideEmbed: 'https://docs.google.com/presentation/d/1tMKkcOxb_LHifWY4ZuoiyJYOk1xICpVS/embed?start=false&loop=false&delayms=3000', slideEditId: '1xCD4isXueyV03KnRRpwLQo-8Vl5nvEYp', desc: 'Recorded session for 16 nov 2026 summer training.', topics: '📅 Topics: Summer training session covering cybersecurity fundamentals and hands-on exercises.', type: 'side-by-side' },
@@ -527,7 +558,19 @@ const items = {
     s3: { title: 'Cybersecurity Course (Part 2)', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/1bpruoSya8s3yshmLkUVxBzAsoes_fHEb/embed?start=false&loop=false&delayms=3000&slide=id.p1', slideEditId: '1bpruoSya8s3yshmLkUVxBzAsoes_fHEb', type: 'slides-only' },
     s4: { title: 'Cybersecurity Course (Part 3)', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/1OhzsvTqFhG5zYCVyouvxYCp54l6iXZBY/embed?start=false&loop=false&delayms=3000&slide=id.p1', slideEditId: '1OhzsvTqFhG5zYCVyouvxYCp54l6iXZBY', type: 'slides-only' },
     s5: { title: 'DPA Summer Training - Session 1', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/199mEm7M5-4lA9NfwOJftUnpcXtn-BpDt/embed?start=false&loop=false&delayms=3000&slide=id.p275', slideEditId: '199mEm7M5-4lA9NfwOJftUnpcXtn-BpDt', type: 'slides-only' },
-    s6: { title: 'DPA Summer Training - Session 2', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/1uaJj0Cmjc8v_VEeZ7kRiBkFcBnEeDQJc/embed?start=false&loop=false&delayms=3000&slide=id.p172', slideEditId: '1uaJj0Cmjc8v_VEeZ7kRiBkFcBnEeDQJc', type: 'slides-only' }
+    s6: { title: 'DPA Summer Training - Session 2', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/1uaJj0Cmjc8v_VEeZ7kRiBkFcBnEeDQJc/embed?start=false&loop=false&delayms=3000&slide=id.p172', slideEditId: '1uaJj0Cmjc8v_VEeZ7kRiBkFcBnEeDQJc', type: 'slides-only' },
+    g1: { title: 'Slide 1 switching overview', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/1F0hYvZdFeURIudtYNpe804FmcQvKnnst/embed?start=false&loop=false&delayms=3000', slideEditId: '1F0hYvZdFeURIudtYNpe804FmcQvKnnst', type: 'slides-only' },
+    g2: { title: 'Slide 2 switching', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/1xLe6xI0O2c8Dl5Os1LD9DxNdUSdCrhZd/embed?start=false&loop=false&delayms=3000', slideEditId: '1xLe6xI0O2c8Dl5Os1LD9DxNdUSdCrhZd', type: 'slides-only' },
+    g3: { title: 'Slide 3 switching', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/1Qf1hhVQcyXnCPGCAEeCjDvhJZipBh_bR/embed?start=false&loop=false&delayms=3000', slideEditId: '1Qf1hhVQcyXnCPGCAEeCjDvhJZipBh_bR', type: 'slides-only' },
+    g4: { title: 'Slide 4 firewall', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/110RneeDAFlccCVyE4bmBKXSIcpkFrWUF/embed?start=false&loop=false&delayms=3000', slideEditId: '110RneeDAFlccCVyE4bmBKXSIcpkFrWUF', type: 'slides-only' },
+    g5: { title: 'Slide 5 wireless voip', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/e/2PACX-1vS10to8MNj6s4oEI876FFEvuTXfDy3SjmEfjBo8pcnw3Q67La7s0MDNUM6btvyjGA/pubembed?start=false&loop=false&delayms=3000', type: 'slides-only' },
+    g6: { title: 'Slide 6 disaster recovery DR ', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/e/2PACX-1vSClFwpBg43vCsuonu48PbDsOnzbA9UaF85bkzMpkAmpJshOQE5zrXQ5c6rIt73-g/pubembed?start=false&loop=false&delayms=3000', type: 'slides-only' },
+    g7: { title: 'Slide 7 attacks', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/e/2PACX-1vRJV_61dwBgKcKO4bxFyXUAMIlbDr_mKw4TwFJfLXyoQHWAjX-gITR9wEeIkoqDoA/pubembed?start=false&loop=false&delayms=3000', type: 'slides-only' },
+    g8: { title: 'Slide 8 cloud computing', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/e/2PACX-1vSDmpuN22e4hzyM1DJdeYtsuzOKGb_8N-a6nW2SolVaNEqQup3XIIMHtSVqS4SIGA/pubembed?start=false&loop=false&delayms=3000', type: 'slides-only' },
+    g9: { title: 'Slide 9 pc under attack', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/e/2PACX-1vSj-j0L0jH7-u56-La4Yl0NyDil0r9yUIrykYfVrq6eC1NX9KmMFnbGfSqvvNeUIg/pubembed?start=false&loop=false&delayms=3000', type: 'slides-only' },
+    g10: { title: 'Slide 10 DR P2', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/e/2PACX-1vSYNZlQpLC1tk0PxM-1SsxLpnqXSRNIBTqCOenKDSQpkMAtd0CRTRWL_sxRcr350A/pubembed?start=false&loop=false&delayms=3000', type: 'slides-only' },
+    g11: { title: 'Slide 11 Fiber Optics', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/e/2PACX-1vSHYIKH4RPsamP70fji83yMCYmuGQZLiU1lOslCboX1TS9b-vgHO_R8124Kdd_DXA/pubembed?start=false&loop=false&delayms=3000', type: 'slides-only' },
+    g12: { title: 'Slide 12 System-Host Based Attacks CTF', sub: 'Reading Material · Slides Only', badge: '📊 SLIDES', badgeClass: 'badge-slides', slideEmbed: 'https://docs.google.com/presentation/d/e/2PACX-1vTh08dCpJL-tPQuDlf9P1wKew9XKfbQGq_H4L-XJbTK-MglJlM8ZE3lZRiPpr17iw/pubembed?start=false&loop=false&delayms=3000', type: 'slides-only' }
 };
 
 const quizzes = {
@@ -661,7 +704,9 @@ function renderVideoOnly(d) {
     return `<div class="single-video"><div class="video-container"><div class="video-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/${d.videoId}?rel=0" allowfullscreen></iframe></div></div><a href="https://www.youtube.com/watch?v=${d.videoId}" target="_blank" class="btn-youtube">▶️ Watch on YouTube</a></div><div class="description-text"><p>${d.desc}</p><div class="info-grid"><p>${d.topics}</p></div></div><div class="downloads-section"><h3>📥 Downloads</h3><div class="no-material">📝 No reading material available for this session.</div></div>`;
 }
 function renderSlidesOnly(d) {
-    return `<div class="single-slides"><div class="slides-container"><div class="slides-wrapper"><iframe src="${d.slideEmbed}" allowfullscreen></iframe></div></div><div class="slide-hint">📌 Use <strong>arrow buttons</strong> to navigate. Click <strong>Fullscreen</strong> for best view.</div></div><div class="downloads-section"><h3>📥 Downloads</h3><div class="downloads-list"><div class="download-item"><div class="download-info"><h4>📘 ${d.title} - Lecture Slides</h4><p>Open in Google Slides (new tab)</p></div><a href="${EDIT_BASE.replace('ID', d.slideEditId)}" target="_blank" class="btn-download">Open in new tab ↗</a></div></div></div>`;
+    const openUrl = d.slideEditId ? EDIT_BASE.replace('ID', d.slideEditId) : d.slideEmbed;
+    const openNote = d.slideEditId ? 'Open in Google Slides (new tab)' : 'Open the published slides (new tab)';
+    return `<div class="single-slides"><div class="slides-container"><div class="slides-wrapper"><iframe src="${d.slideEmbed}" allowfullscreen></iframe></div></div><div class="slide-hint">📌 Use <strong>arrow buttons</strong> to navigate. Click <strong>Fullscreen</strong> for best view.</div></div><div class="downloads-section"><h3>📥 Downloads</h3><div class="downloads-list"><div class="download-item"><div class="download-info"><h4>📘 ${d.title} - Lecture Slides</h4><p>${openNote}</p></div><a href="${openUrl}" target="_blank" class="btn-download">Open in new tab ↗</a></div></div></div>`;
 }
 
 function renderQuiz(slideId) {
@@ -792,6 +837,10 @@ function activate(slideId) {
     document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
     const active = document.querySelector(`.nav-item[data-slide="${slideId}"]`);
     if (active) active.classList.add('active');
+    if (active && active.closest('.nav-sublist')) {
+        slidesGroupToggle.classList.add('open');
+        slidesSublist.classList.add('open');
+    }
     updateNavButtons(slideId);
     renderQuiz(slideId);
     loadComments(slideId);
@@ -799,6 +848,14 @@ function activate(slideId) {
 
 document.querySelectorAll('.nav-item').forEach(item => {
     item.addEventListener('click', () => { const id = item.getAttribute('data-slide'); if (id) activate(id); });
+});
+
+// SLIDES TAB — show/hide the hidden sublist when the tab itself is clicked
+const slidesGroupToggle = document.getElementById('slidesGroupToggle');
+const slidesSublist = document.getElementById('slidesSublist');
+slidesGroupToggle.addEventListener('click', () => {
+    slidesGroupToggle.classList.toggle('open');
+    slidesSublist.classList.toggle('open');
 });
 
 const commentFab = document.getElementById('commentFab');
